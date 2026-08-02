@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0710">
+<title>코스프레 그리고 뒷풀이</title>
+<meta name="description" content="코믹페스타, 트위터, 디시 갤러리가 겹쳐 돌아가는 씬. 31명의 인간군상 사이에서 벌어지는 사건사고와 로맨스.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   TOKENS — 회색을 쓰지 않는다. 모든 무채색이 자두빛(~285°)이다.
+   ═══════════════════════════════════════════════════════════ */
+:root{
+  /* 행사장 밤 */
+  --blackout:#0B0710;
+  --backstage:#160E1E;
+  --laminate:#241733;
+  --laminate-2:#332044;
+
+  /* 인화지 — 명찰 바탕. 순백 금지 */
+  --photostock:#EFE6EC;
+  --photostock-2:#DFD3DC;
+
+  /* 위그 컬러 = 등급 */
+  --hako:#37E0D0;
+  --named:#FF4FA3;
+  --celeb:#FFC94D;
+
+  /* 어두운 면 위 글자 */
+  --ink-1:#EFE6EC;
+  --ink-2:rgba(239,230,236,.64);
+  --ink-3:rgba(239,230,236,.36);
+
+  /* 인화지 위 글자 */
+  --pin-1:#1A1020;
+  --pin-2:rgba(26,16,32,.66);
+  --pin-3:rgba(26,16,32,.42);
+
+  --line:rgba(239,230,236,.14);
+  --line-strong:rgba(239,230,236,.30);
+
+  --r-pass:6px;      /* 실제 명찰 3mm 라운드 */
+  --r-chip:3px;
+  --r-pill:9999px;
+
+  --wrap:1180px;
+  --gut:24px;
+  --sect:clamp(60px,9vw,104px);
+  --navh:58px;
+
+  --ease:cubic-bezier(.4,0,.2,1);
+  --dur:200ms;
+
+  /* ▼ 히어로 배경 이미지 슬롯 — 이 한 줄만 갈아끼우면 된다
+     예) --hero-bg:url("https://.../hero.jpg");
+     권장 규격 1920×1080, 인물보다 행사장 전경/조명이 어울립니다 */
+  /*--hero-bg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1920' height='1080'%3E%3Cdefs%3E%3Cpattern id='h' width='28' height='28' patternUnits='userSpaceOnUse' patternTransform='rotate(45)'%3E%3Crect width='28' height='28' fill='%23160E1E'/%3E%3Crect width='14' height='28' fill='%231E1428'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='1920' height='1080' fill='url(%23h)'/%3E%3Ctext x='960' y='528' fill='%23EFE6EC' fill-opacity='0.34' font-family='monospace' font-size='44' letter-spacing='6' text-anchor='middle'%3EHERO BACKGROUND%3C/text%3E%3Ctext x='960' y='584' fill='%23EFE6EC' fill-opacity='0.22' font-family='monospace' font-size='30' letter-spacing='4' text-anchor='middle'%3E1920 x 1080%3C/text%3E%3C/svg%3E");*/
+  --hero-bg:url("https://pub-b36fcfe491f34926ad3e40ed066c7d89.r2.dev/0A_2.webp");
+
+  --font-kr:"Pretendard Variable",Pretendard,system-ui,-apple-system,
+            "Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --font-en:"Bebas Neue",Impact,"Haettenschweiler",sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+/* Lenis 가동 시 네이티브 스무스 스크롤과 충돌하지 않게 */
+html.lenis,html.lenis body{height:auto}
+html.lenis-smooth{scroll-behavior:auto!important}
+
+body{
+  margin:0;
+  background:var(--blackout);
+  color:var(--ink-1);
+  font-family:var(--font-kr);
+  font-size:16px;line-height:1.6;font-weight:400;
+  letter-spacing:-.01em;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  /* 그레인 위에서 글자가 읽히게 하는 한 줄. "인쇄된" 느낌의 8할 */
+  text-shadow:0 1px 3px rgba(11,7,16,.45);
+}
+
+h1,h2,h3,h4,p,figure{margin:0}
+/* 한국어는 어절 단위로 끊어야 한다. 빠뜨리면 '내용/입니다'처럼 단어가 쪼개진다 */
+h1,h2,h3,h4,p,li,figcaption{word-break:keep-all;overflow-wrap:break-word}
+img{max-width:100%}
+button{font:inherit;letter-spacing:inherit;color:inherit}
+::selection{background:var(--named);color:#0B0710;text-shadow:none}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation:none!important;
+    transition-duration:1ms!important;
+  }
+  .reveal{opacity:1!important;transform:none!important}
+}
+
+/* ═══════════════════════════════════════════════════════════
+   텍스처 3겹 — 전면 고정. contain:strict 로 레이아웃에서 격리
+   ═══════════════════════════════════════════════════════════ */
+.tex{position:fixed;inset:0;pointer-events:none;contain:strict}
+
+.tex-bloom{z-index:0;background:
+  radial-gradient(at 82% 10%, rgba(255,79,163,.10), transparent 45%),
+  radial-gradient(at 12% 88%, rgba(55,224,208,.07), transparent 50%);}
+
+.tex-grain{z-index:1;opacity:.13;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.tex-vignette{z-index:2;background:
+  radial-gradient(ellipse at 50% 0%, rgba(255,79,163,.05) 0%, transparent 50%),
+  radial-gradient(ellipse at center, transparent 42%, rgba(11,7,16,.72) 100%)}
+
+/* ═══════════════════════════════════════════════════════════
+   LAYOUT
+   ═══════════════════════════════════════════════════════════ */
+.page{position:relative;z-index:3}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:var(--sect) var(--gut)}
+section[id]{scroll-margin-top:calc(var(--navh) + 14px)}
+
+.band-dark{background:var(--backstage)}
+/* 인화지 밴드 — 화면 중앙에 밝은 면을 확보해 "검정+네온" 인상을 깬다 */
+.band-paper{background:var(--photostock);color:var(--pin-1);text-shadow:none}
+.band-paper .eyebrow{color:var(--pin-3)}
+.band-paper .sec-title{color:var(--pin-1)}
+.band-paper .sec-note{color:var(--pin-2)}
+
+.eyebrow{
+  font-family:var(--font-en);font-size:15px;line-height:1;
+  letter-spacing:.30em;color:var(--ink-3);
+  display:flex;align-items:center;gap:10px;
+}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor;flex:none}
+
+.sec-title{
+  margin:12px 0 10px;
+  font-size:clamp(26px,4.2vw,38px);line-height:1.15;
+  letter-spacing:-.04em;font-weight:800;color:var(--ink-1);
+}
+.sec-note{font-size:14px;line-height:1.7;color:var(--ink-2);max-width:56ch;margin-bottom:34px}
+.sec-title.solo{margin-bottom:34px}
+
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:18px}
+
+/* 스크롤 리비셋 — 스태거 없음. 읽는 순서대로 도착만 한다 */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.reveal.seen{opacity:1;transform:none}
+
+/* ═══════════════════════════════════════════════════════════
+   NAV — 입장 게이트 바
+   ═══════════════════════════════════════════════════════════ */
+.gate{
+  position:sticky;top:0;z-index:60;height:var(--navh);
+  display:flex;align-items:center;
+  background:rgba(11,7,16,.78);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.gate::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--named),var(--hako),transparent);
+  opacity:.55;
+}
+.gate-inner{
+  max-width:var(--wrap);margin:0 auto;width:100%;padding:0 var(--gut);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+.gate-brand{
+  display:block;min-width:0;                 /* flex 항목이 줄어들 수 있게 */
+  overflow:hidden;text-overflow:ellipsis;    /* 넘치면 자르되 레이아웃은 안 깨뜨린다 */
+  text-decoration:none;color:var(--ink-1);
+  font-weight:800;font-size:16px;letter-spacing:-.02em;white-space:nowrap;
+}
+.gate-brand em{
+  font-family:var(--font-en);font-style:normal;font-size:14px;
+  letter-spacing:.22em;color:var(--named);margin-left:9px;
+}
+.gate-links{display:flex;flex:none;gap:clamp(14px,2.6vw,26px)}
+.gate-links a{
+  font-family:var(--font-en);font-size:16px;line-height:1;letter-spacing:.14em;
+  color:var(--ink-2);text-decoration:none;white-space:nowrap;padding:6px 0;
+  border-bottom:2px solid transparent;
+  transition:color var(--dur) var(--ease),border-color var(--dur) var(--ease);
+}
+.gate-links a:hover,.gate-links a:focus-visible{color:var(--ink-1);border-bottom-color:var(--named)}
+@media (max-width:767px){ .gate-brand em{display:none} }
+@media (max-width:560px){
+  .gate-brand{font-size:15px}
+  .gate-links{gap:12px}
+  .gate-links a{font-size:13px}
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PASS — 시그니처. 히어로·페르소나·캐릭터가 전부 이 물건이다
+   ═══════════════════════════════════════════════════════════ */
+.pass{
+  background:var(--photostock);
+  border-radius:var(--r-pass);
+  padding:0 9px 9px;
+  color:var(--pin-1);
+  text-shadow:none;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 1px 0 rgba(255,255,255,.35) inset,
+             0 10px 30px rgba(0,0,0,.45);
+}
+/* 펀치홀 — 뚫린 구멍처럼 보이려면 안쪽 그림자가 있어야 한다 */
+.pass-hole{height:20px;display:flex;align-items:center;justify-content:center;flex:none}
+.pass-hole i{
+  display:block;width:26px;height:6px;border-radius:var(--r-pill);
+  background:rgba(26,16,32,.62);
+  box-shadow:inset 0 1px 1px rgba(0,0,0,.55), 0 1px 0 rgba(255,255,255,.6);
+}
+/* 등급 색띠 — 인스턴스는 --tier 만 넘긴다 */
+.pass-rule{
+  height:4px;margin:0 -9px 9px;flex:none;
+  background:linear-gradient(90deg,
+    var(--tier,var(--named)) 0%,
+    var(--tier,var(--named)) 62%,
+    color-mix(in srgb, var(--tier,var(--named)) 25%, transparent) 100%);
+}
+.pass-media{
+  position:relative;aspect-ratio:2/3;flex:none;
+  background:var(--photostock-2);
+  border-radius:var(--r-chip);overflow:hidden;
+}
+.pass-img{width:100%;height:100%;object-fit:cover;display:block}
+.pass-fallback{
+  position:absolute;inset:0;display:none;
+  flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  padding:12px;text-align:center;
+}
+.pass-media.is-empty .pass-img{display:none}
+.pass-media.is-empty .pass-fallback{display:flex}
+.pass-fallback b{font-size:17px;font-weight:800;color:var(--pin-3)}
+.pass-fallback span{font-family:var(--font-mono);font-size:9px;letter-spacing:.14em;color:var(--pin-3)}
+
+.pass-body{padding:10px 3px 0}
+.pass-name{font-size:17px;font-weight:800;letter-spacing:-.03em;line-height:1.25}
+.pass-name em{
+  font-style:normal;font-family:var(--font-en);font-size:14px;
+  letter-spacing:.06em;color:var(--pin-3);margin-left:6px;
+}
+.pass-role{font-size:12px;color:var(--pin-2);margin-top:2px;letter-spacing:-.01em}
+
+/* 절취선 */
+.pass-perf{
+  margin:9px -9px;height:1px;flex:none;
+  background-image:linear-gradient(90deg,var(--pin-3) 0 4px,transparent 4px 8px);
+  background-size:8px 1px;opacity:.5;
+}
+.pass-foot{
+  display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  padding:0 3px;
+  font-family:var(--font-en);font-size:15px;line-height:1;letter-spacing:.08em;
+  color:var(--pin-2);
+}
+.pass-grade{color:var(--tier-ink,var(--pin-1));font-weight:400}
+
+/* 참가번호 — 그 명찰의 등급 색으로 채운 박스 */
+.pass-code{
+  padding:4px 8px 2px;border-radius:var(--r-chip);
+  background:var(--tier);color:#160E1E;
+  font-family:var(--font-en);font-size:14px;line-height:1;letter-spacing:.1em;
+}
+.pass-followers{
+  font-family:var(--font-en);font-size:16px;line-height:1;
+  letter-spacing:.04em;color:var(--pin-1);
+}
+/* 인쇄 규정 — 영문이므로 mono 로 잔글씨 느낌을 낸다 */
+.pass-fine{
+  padding:8px 3px 1px;
+  font-family:var(--font-mono);font-size:9px;line-height:1.5;
+  letter-spacing:.01em;color:var(--pin-3);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   HERO — 인트로 아님. 즉시 렌더되고 아무것도 재생되지 않는다
+   ═══════════════════════════════════════════════════════════ */
+.hero{
+  position:relative;overflow:hidden;
+  max-width:var(--wrap);margin:0 auto;
+  padding:clamp(40px,5vw,64px) var(--gut) clamp(52px,6vw,80px);
+  min-height:calc(100svh - var(--navh));   /* 1080p + 크롬 UI 감안하면 900~960px */
+  display:flex;align-items:center;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:var(--hero-bg);
+  background-size:cover;background-position:50% 32%;background-repeat:no-repeat;
+  opacity:0;
+  -webkit-mask-image:linear-gradient(180deg,#000 0 52%,transparent 100%);
+          mask-image:linear-gradient(180deg,#000 0 52%,transparent 100%);
+  animation:bgIn 1.4s var(--ease) .05s forwards;
+}
+/* 글자가 배경 위에서 읽히도록 좌측을 눌러준다 */
+.hero-bg::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,
+    rgba(11,7,16,.94) 0%, rgba(11,7,16,.80) 42%, rgba(11,7,16,.42) 100%);
+}
+.hero-grid{position:relative;z-index:1}
+
+/* ── 오프닝 — 최상단 1회. 떠오르며 페이드인 ── */
+@keyframes bgIn{to{opacity:.55}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.rise{opacity:0;animation:rise .9s cubic-bezier(.22,.68,.3,1) var(--d,0s) forwards}
+@media (prefers-reduced-motion:reduce){
+  .hero-bg{opacity:.55;animation:none}
+  .rise{opacity:1;animation:none}
+}
+.hero-grid{
+  width:100%;display:grid;
+  grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);
+  gap:clamp(28px,5vw,64px);align-items:center;
+}
+/* 1fr 트랙의 자동 최소값은 항목의 min-content 다.
+   팔찌의 nowrap 인쇄 텍스트가 트랙을 밀어내므로 반드시 풀어줘야 한다 */
+.hero-grid > *{min-width:0}
+/* 모바일: 1단으로 접히면서 텍스트가 위로 올라와 인물 얼굴을 덮는다.
+   상단에 이미지 전용 밴드를 만들고 그 아래부터 글자를 시작시킨다.
+   (원본 2016×1152 기준 얼굴은 가로 40~60% / 세로 5~38% 지점) */
+@media (max-width:840px){
+  .hero{
+    min-height:0;
+    padding-top:clamp(192px, calc(44vw + 20px), 400px);
+  }
+  .hero-grid{grid-template-columns:1fr;gap:44px}
+
+  .hero-bg{
+    background-size:170% auto;        /* 폭 기준 확대 → 얼굴이 상단 밴드에 들어온다 */
+    background-position:50% 0;
+    -webkit-mask-image:linear-gradient(180deg,#000 0 62vw, transparent 88vw);
+            mask-image:linear-gradient(180deg,#000 0 62vw, transparent 88vw);
+  }
+  /* 딤도 가로형(PC용)에서 세로형으로 바꾼다. 얼굴 구간은 밝게, 글자 구간부터 어둡게 */
+  .hero-bg::after{
+    background:linear-gradient(180deg,
+      rgba(11,7,16,.14) 0,
+      rgba(11,7,16,.28) 34vw,
+      rgba(11,7,16,.86) 50vw,
+      rgba(11,7,16,.96) 100%);
+  }
+}
+
+.hero h1{
+  margin:16px 0 22px;
+  font-size:clamp(34px,6.6vw,68px);line-height:1.08;
+  letter-spacing:-.05em;font-weight:900;
+  text-wrap:pretty;
+}
+.hero h1 mark{background:none;color:var(--named)}
+.hero-lead{font-size:17px;line-height:1.8;color:var(--ink-2);max-width:42ch;text-wrap:pretty}
+/* 히어로 참가증 + 넥스트랩 */
+.hero-pass{justify-self:center;width:min(300px,100%)}
+
+/* 실제 코믹월드 입장권은 손목에 거는 종이 팔찌다. 좌측 문단 아래에 수평으로 둔다 */
+.wristband{
+  position:relative;min-width:0;max-width:440px;margin:30px 0 0;
+  height:44px;border-radius:22px;overflow:hidden;
+  display:flex;align-items:center;
+  background:linear-gradient(180deg,#F7F0F4 0%,#E4D8E0 100%);
+  box-shadow:0 8px 22px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.75);
+  text-shadow:none;
+}
+.wb-glue{                     /* 접착부 — 빗금 친 띠 */
+  flex:none;width:50px;align-self:stretch;
+  background:
+    repeating-linear-gradient(135deg, rgba(26,16,32,.18) 0 4px, transparent 4px 9px),
+    var(--named);
+  border-right:2px dashed rgba(26,16,32,.32);
+}
+.wb-print{
+  flex:1;min-width:0;overflow:hidden;white-space:nowrap;padding-left:12px;
+  font-family:var(--font-en);font-size:13px;letter-spacing:.15em;color:var(--pin-3);
+  /* 딱 잘리면 오식처럼 보인다. 끝을 흐려 인쇄가 이어지는 것처럼 만든다 */
+  -webkit-mask-image:linear-gradient(90deg,#000 0 74%,transparent 100%);
+          mask-image:linear-gradient(90deg,#000 0 74%,transparent 100%);
+}
+.wb-no{
+  flex:none;padding:0 14px;
+  font-family:var(--font-en);font-size:14px;letter-spacing:.08em;color:var(--pin-1);
+}
+.lanyard{display:block;width:100%;height:auto;margin-bottom:-8px;position:relative;z-index:2}
+.pass-hero{--tier:var(--named)}
+.pass-hero .pass-stage{padding:22px 6px 26px;text-align:center}
+.pass-hero .ph-en{font-family:var(--font-en);font-size:clamp(28px,4vw,38px);line-height:.92;letter-spacing:.05em;color:var(--pin-1)}
+.pass-hero .ph-kr{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--pin-2);margin-top:6px}
+.pass-hero .ph-div{width:52px;height:2px;background:var(--named);margin:16px auto;opacity:.9}
+.pass-hero .ph-sub{font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;color:var(--pin-3);line-height:1.7}
+
+/* ═══════════════════════════════════════════════════════════
+   CARD — 세계관 / 추천·비추천
+   ═══════════════════════════════════════════════════════════ */
+.card{
+  background:var(--laminate);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:26px;
+}
+.card h3{font-size:18px;font-weight:800;letter-spacing:-.03em;margin-bottom:10px}
+.card h3 mark{background:none;color:var(--named)}
+.card p{font-size:14px;line-height:1.75;color:var(--ink-2);text-wrap:pretty}
+
+.fit{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:9px}
+.fit li{font-size:14px;line-height:1.6;color:var(--ink-2);display:flex;gap:11px;text-wrap:pretty}
+/* 도장 스탬프 */
+.stamp{
+  flex:none;width:20px;height:20px;margin-top:2px;
+  display:grid;place-items:center;
+  border:2px solid currentColor;border-radius:var(--r-chip);
+  transform:rotate(-4deg);
+  font-family:var(--font-en);font-size:13px;line-height:1;
+}
+.fit-yes .stamp{color:var(--hako)}
+.fit-no .stamp{color:var(--ink-3);transform:rotate(4deg)}
+
+/* ═══════════════════════════════════════════════════════════
+   PERSONA — 당신의 참가증. 인화지 밴드 위
+   ═══════════════════════════════════════════════════════════ */
+.persona{
+  background:#fff;
+  border-radius:var(--r-pass);
+  padding:0 20px 20px;
+  box-shadow:0 8px 26px rgba(26,16,32,.13);
+  display:flex;flex-direction:column;
+}
+.persona .pass-hole i{background:rgba(26,16,32,.14);box-shadow:inset 0 1px 1px rgba(0,0,0,.3)}
+.persona .pass-rule{margin:0 -20px 16px}
+.p-no{font-family:var(--font-en);font-size:15px;letter-spacing:.16em;color:var(--pin-3);line-height:1}
+.p-title{font-size:21px;font-weight:800;letter-spacing:-.035em;margin:6px 0 14px;color:var(--pin-1)}
+.p-spec{
+  display:flex;flex-wrap:wrap;gap:5px;margin-bottom:16px;
+}
+/* 한글에 mono 를 물리면 대체 폰트로 떨어져 글자가 깨진다 */
+.p-spec span{
+  font-size:12px;font-weight:600;letter-spacing:-.01em;
+  padding:5px 9px;border-radius:var(--r-chip);
+  background:rgba(26,16,32,.06);color:var(--pin-2);
+}
+.p-spec span.grade{
+  font-family:var(--font-en);font-size:13px;letter-spacing:.1em;padding:3px 9px 2px;
+  background:color-mix(in srgb, var(--tier) 18%, transparent);
+  color:var(--tier-ink);
+}
+.p-body{font-size:14px;line-height:1.85;color:var(--pin-2);text-wrap:pretty;flex:1}
+.p-foot{
+  margin-top:18px;padding-top:12px;
+  border-top:1px dashed rgba(26,16,32,.22);
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.01em;color:var(--pin-3);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CHARACTERS
+   ═══════════════════════════════════════════════════════════ */
+/* 열 수를 명시해 폭마다 정확히 떨어지게 한다 (auto-fill 로는 4열과 11열을 동시에 못 맞춘다) */
+.quicknav{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:22px}
+@media (min-width:600px){.quicknav{grid-template-columns:repeat(7,1fr)}}
+@media (min-width:1024px){.quicknav{grid-template-columns:repeat(11,1fr)}}
+.qn{
+  position:relative;display:block;width:100%;aspect-ratio:1;padding:0;
+  border:0;border-radius:var(--r-chip);overflow:hidden;cursor:pointer;
+  background:var(--laminate);
+  border-bottom:2px solid var(--tier,var(--named));
+  transition:opacity var(--dur) var(--ease),transform var(--dur) var(--ease);
+}
+/* _392 는 이미 정사각으로 잘려 나온다. 얼굴을 끌어올리던 18% 보정은 필요 없다 */
+.qn img{width:100%;height:100%;object-fit:cover;display:block}
+.qn span{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-size:12px;font-weight:700;color:var(--ink-3);padding:3px;text-align:center;
+}
+@media (hover:hover){.qn:hover{opacity:.82;transform:translateY(-2px)}}
+.qn:active{transform:scale(.95)}
+
+.controls{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:26px}
+.controls input,.controls select{
+  font-family:inherit;font-size:15px;color:var(--ink-1);
+  background:var(--laminate);border:1px solid var(--line);
+  border-radius:8px;padding:11px 13px;
+  transition:border-color var(--dur) var(--ease);
+}
+.controls input{flex:1 1 220px;min-width:0}
+.controls input::placeholder{color:var(--ink-3)}
+.controls input:focus,.controls select:focus{outline:none;border-color:var(--named)}
+.controls select{flex:none;cursor:pointer}
+.controls select option{background:var(--laminate);color:var(--ink-1)}
+
+.ch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-items:start}
+@media (min-width:600px){.ch-grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+@media (min-width:900px){.ch-grid{grid-template-columns:repeat(4,1fr);gap:18px}}
+/* 2열일 때 카드가 좁아지므로 인쇄 요소를 조인다 */
+@media (max-width:599px){
+  .pass{padding:0 7px 7px}
+  .pass-name{font-size:15px}
+  .pass-name em{font-size:12px;margin-left:4px}
+  .pass-role{font-size:11px}
+  .pass-foot{font-size:13px}
+  .pass-fine{font-size:9px;padding-top:6px}
+}
+.ch-card{display:flex;flex-direction:column;transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease)}
+.ch-card[hidden]{display:none!important}
+@media (hover:hover){
+  .ch-card:hover{
+    transform:translateY(-4px);
+    box-shadow:0 0 26px color-mix(in srgb, var(--tier) 30%, transparent),
+               0 14px 34px rgba(0,0,0,.5);
+  }
+}
+.ch-card:active{transform:scale(.98)}
+
+.empty-msg{grid-column:1/-1;padding:44px 0;text-align:center;font-size:15px;color:var(--ink-3)}
+
+
+/* ═══════════════════════════════════════════════════════════
+   MODAL — 카드 클릭 시 세로로 긴 이미지 한 장. PC·모바일 동일
+   ═══════════════════════════════════════════════════════════ */
+.ch-card{cursor:pointer}
+.ch-card:focus-visible{outline:2px solid var(--named);outline-offset:3px}
+
+.modal{
+  position:fixed;inset:0;z-index:120;display:none;
+  align-items:center;justify-content:center;padding:16px;
+  background:rgba(6,3,10,.86);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+}
+.modal.on{display:flex;animation:modalFade .18s ease}
+@keyframes modalFade{from{opacity:0}to{opacity:1}}
+
+.modal-card{
+  position:relative;
+  height:min(86svh,1180px);
+  aspect-ratio:640/1536;              /* 640×1536 원본 그대로 */
+  max-width:calc(100vw - 32px);
+  border-radius:10px;overflow:hidden;
+  background:var(--laminate);
+  box-shadow:0 30px 80px rgba(0,0,0,.62);
+  animation:modalRise .3s cubic-bezier(.22,.68,.3,1);
+}
+@keyframes modalRise{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+.modal-rule{position:absolute;top:0;left:0;right:0;height:4px;z-index:4;background:var(--tier)}
+.modal-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.modal-empty{
+  position:absolute;inset:0;display:none;flex-direction:column;
+  align-items:center;justify-content:center;gap:7px;
+}
+.modal-card.is-empty .modal-img{display:none}
+.modal-card.is-empty .modal-empty{display:flex}
+/* 로딩 중: 이전 캐릭터 이미지가 비치지 않도록 회색 판으로 덮는다 */
+.modal-loading{
+  position:absolute;inset:0;display:none;z-index:2;
+  background:linear-gradient(110deg,var(--laminate) 0%,var(--laminate-2) 45%,var(--laminate) 90%);
+  background-size:280% 100%;animation:modalShimmer 1.1s linear infinite;
+}
+@keyframes modalShimmer{from{background-position:140% 0}to{background-position:-40% 0}}
+.modal-card.is-loading .modal-img{visibility:hidden}
+.modal-card.is-loading .modal-loading{display:block}
+.modal-empty b{font-size:26px;font-weight:800;color:var(--ink-3)}
+.modal-empty span{font-family:var(--font-mono);font-size:10px;letter-spacing:.18em;color:var(--ink-3)}
+
+.modal-top{
+  position:absolute;top:0;left:0;right:0;z-index:3;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:14px;
+}
+.m-chip{
+  font-family:var(--font-en);font-size:15px;line-height:1;letter-spacing:.12em;
+  padding:7px 11px 5px;border-radius:var(--r-chip);
+  background:rgba(11,7,16,.72);color:var(--tier);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+.m-close{
+  flex:none;width:38px;height:38px;border-radius:50%;cursor:pointer;
+  border:1px solid rgba(239,230,236,.3);background:rgba(11,7,16,.66);
+  color:var(--ink-1);display:grid;place-items:center;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  transition:background var(--dur) var(--ease);
+}
+.m-close:hover{background:var(--named);border-color:var(--named)}
+/* 열자마자 포커스가 가므로 채움이 아니라 아웃라인으로 표시한다 */
+.m-close:focus-visible{outline:2px solid var(--named);outline-offset:2px}
+
+.modal-info{
+  position:absolute;left:0;right:0;bottom:0;z-index:3;padding:70px 18px 20px;
+  color:var(--ink-1);
+  background:linear-gradient(to top,
+    rgba(8,5,12,.97) 0%, rgba(8,5,12,.90) 38%, rgba(8,5,12,.55) 70%, rgba(8,5,12,0) 100%);
+}
+.m-no{font-family:var(--font-en);font-size:15px;letter-spacing:.18em;color:var(--tier);line-height:1}
+.m-name{font-size:clamp(24px,5.5vw,30px);font-weight:900;letter-spacing:-.045em;margin-top:5px;line-height:1.15}
+.m-name em{
+  font-style:normal;font-family:var(--font-en);font-size:17px;
+  letter-spacing:.05em;color:var(--ink-2);margin-left:8px;
+}
+.m-spec{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:12px 10px;
+  margin-top:16px;padding-top:14px;border-top:1px solid rgba(239,230,236,.2);
+}
+.m-spec > div{min-width:0}
+.m-spec span{
+  display:block;font-family:var(--font-en);font-size:12px;line-height:1;
+  letter-spacing:.16em;color:var(--ink-3);
+}
+.m-spec b{display:block;margin-top:4px;font-size:14px;font-weight:700;letter-spacing:-.02em}
+.m-fine{
+  margin-top:15px;padding-top:11px;
+  border-top:1px dashed rgba(239,230,236,.16);
+  font-size:10px;letter-spacing:-.01em;color:var(--ink-3);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   FOOTER / SCROLL TOP
+   ═══════════════════════════════════════════════════════════ */
+.foot{border-top:1px dashed var(--line-strong)}
+.foot-inner{
+  max-width:var(--wrap);margin:0 auto;padding:26px var(--gut);
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
+  font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;color:var(--ink-3);
+}
+
+/* 등장인물 목록이 길어 검색창으로 되돌아가는 용도.
+   화면 끝이 아니라 콘텐츠 열 우측에 붙인다 — 와이드 모니터에서
+   화면 구석에 고정하면 카드 그리드와 수백 px 떨어져 따로 논다 */
+.fab-rail{
+  position:fixed;left:0;right:0;z-index:70;
+  bottom:calc(18px + env(safe-area-inset-bottom, 0px));
+  max-width:var(--wrap);margin:0 auto;padding:0 var(--gut);
+  display:flex;justify-content:flex-end;
+  pointer-events:none;
+}
+#backToSearch{
+  pointer-events:auto;
+  display:flex;align-items:center;gap:8px;cursor:pointer;
+  height:44px;padding:0 16px 0 13px;
+  border-radius:var(--r-pill);color:var(--ink-1);
+  background:rgba(36,23,51,.9);border:1px solid var(--line-strong);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:0 8px 24px rgba(0,0,0,.45);
+  font-family:var(--font-en);font-size:16px;line-height:1;letter-spacing:.12em;
+  opacity:0;visibility:hidden;translate:0 8px;
+  transition:opacity var(--dur) var(--ease),visibility var(--dur) var(--ease),translate var(--dur) var(--ease);
+}
+#backToSearch.on{opacity:1;visibility:visible;translate:0 0}
+#backToSearch:hover{border-color:var(--named)}
+#backToSearch:active{transform:scale(.96)}
+#backToSearch svg{flex:none}
+</style>
+</head>
+<body>
+
+<div class="tex tex-bloom" aria-hidden="true"></div>
+<div class="tex tex-grain" aria-hidden="true"></div>
+<div class="tex tex-vignette" aria-hidden="true"></div>
+
+<div class="page">
+
+<nav class="gate">
+  <div class="gate-inner">
+    <a class="gate-brand" href="#top">코스프레 그리고 뒷풀이 <em>COMIC FESTA & AFTER PARTY</em></a>
+    <div class="gate-links">
+      <a href="#world">세계관</a>
+      <a href="#play">플레이 예시</a>
+      <a href="#chars">등장인물</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-grid">
+    <div>
+      <p class="eyebrow rise" style="--d:.10s">Participant Pass</p>
+      <h1 class="rise" style="--d:.18s">화려한 무대 아래,<br><mark>관심</mark>에 목마른 사람들</h1>
+      <p class="hero-lead rise" style="--d:.30s">
+        오프라인 행사장의 코스어, 그리고 온라인 커뮤니티의 추종자들.<br>
+        양자가 겹쳐 돌아가는 씬에서 코스어와 사진사와 팬들이 뒤엉킨다.
+      </p>
+
+      <div class="wristband rise" style="--d:.44s">
+        <span class="wb-glue" aria-hidden="true"></span>
+        <span class="wb-print" aria-hidden="true">COMIC FESTA 2026 · ADULT ONLY · COMIC FESTA 2026 · ADULT ONLY</span>
+        <span class="wb-no">20XX-0808</span>
+      </div>
+    </div>
+
+    <figure class="hero-pass rise" style="--d:.24s">
+      <svg class="lanyard" viewBox="0 0 200 80" aria-hidden="true">
+        <defs>
+          <pattern id="weave" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="7" height="7" fill="#2A1A3A"/>
+            <rect width="7" height="3.5" fill="#3E2A52"/>
+          </pattern>
+          <!-- 위쪽으로 이어지는 것처럼 보이도록 상단을 흐린다 -->
+          <linearGradient id="lanyardFade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+            <stop offset=".38" stop-color="#fff" stop-opacity="1"/>
+          </linearGradient>
+          <mask id="lanyardMask"><rect width="200" height="80" fill="url(#lanyardFade)"/></mask>
+        </defs>
+        <g mask="url(#lanyardMask)">
+          <path d="M52 0 L74 0 L107 62 L95 70 Z" fill="url(#weave)"/>
+          <path d="M148 0 L126 0 L93 62 L105 70 Z" fill="url(#weave)"/>
+          <path d="M52 0 L74 0 L107 62 L95 70 Z" fill="none" stroke="rgba(255,79,163,.24)" stroke-width="1"/>
+          <path d="M148 0 L126 0 L93 62 L105 70 Z" fill="none" stroke="rgba(255,79,163,.24)" stroke-width="1"/>
+        </g>
+        <rect x="86" y="64" width="28" height="16" rx="3.5" fill="#A395AE"/>
+        <rect x="86" y="64" width="28" height="6" rx="3.5" fill="#C4B8CC"/>
+        <rect x="93" y="72" width="14" height="3" rx="1.5" fill="#584A63"/>
+      </svg>
+      <div class="pass pass-hero">
+        <div class="pass-hole"><i></i></div>
+        <div class="pass-rule"></div>
+        <div class="pass-stage">
+          <div class="ph-en">COMIC<br>FESTA</div>
+          <div class="ph-kr">코스프레 · 그리고 · 뒷풀이</div>
+          <div class="ph-div"></div>
+          <div class="ph-sub">COSPLAYSHOW AND AFTERPARTY<br>NOT DEVIDED BUT ONE SCENE</div>
+        </div>
+        <div class="pass-perf"></div>
+        <div class="pass-foot"><span>PARTICIPANT</span><span class="pass-grade" style="--tier-ink:var(--named)">NO. 20XX</span></div>
+        <p class="pass-fine">THIS PASS MUST BE WORN AT ALL TIMES INSIDE THE VENUE</p>
+      </div>
+    </figure>
+  </div>
+</header>
+
+<section id="world" class="band-dark">
+  <div class="wrap">
+    <p class="eyebrow reveal">World</p>
+    <h2 class="sec-title solo reveal">서른여명의 인간군상 속 피카레스크</h2>
+
+    <div class="grid-2 reveal">
+      <div class="card">
+        <h3><mark>온오프라인</mark>의 교차</h3>
+        <p>코스어와 사진사는 트위터를 중심으로 움직이고, 팬들은 디시 갤러리에서 본심을 말합니다. 팔로워 수가 곧 서열이라 1천 미만은 하꼬, 10만이 넘으면 셀럽으로 불립니다. 트위터 타임라인은 별도 언급 없이도 이야기와 나란히 흘러갑니다.</p>
+      </div>
+      <div class="card">
+        <h3><mark>뒷풀이</mark>에서 좁혀지는 거리</h3>
+        <p>행사는 저녁 여섯 시에 끝나고, 트친끼리 사람을 모아 술을 마시러 갑니다. 그들은 가만히 있지 않습니다. 저마다 분위기를 띄우고, 서로를 웃기고, 그러다 슬쩍 넘어옵니다. 온라인에서 쌓은 관계가 물리적인 것으로 바뀌는 자리가 여기입니다.</p>
+      </div>
+      <div class="card">
+        <h3>이런 분께 <mark>추천</mark>합니다</h3>
+        <ul class="fit fit-yes">
+          <li><span class="stamp">O</span><span>등장인물이 많고, 누구와 엮일지 열려 있는 챗을 선호하시는 분</span></li>
+          <li><span class="stamp">O</span><span>주어진 시스템에 얽매이지 않고 자체 컨셉 플레이를 즐기시는 분</span></li>
+          <li><span class="stamp">O</span><span>커뮤니티 특유의 말투와 분위기가 그대로 재현되길 바라시는 분</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>맞지 않을수도 있습니다</h3>
+        <ul class="fit fit-no">
+          <li><span class="stamp">X</span><span>복잡하고 짜임새 있게 설계된 세계관을 선호하시는 분</span></li>
+          <li><span class="stamp">X</span><span>정해진 스토리라인을 따라가는 전개를 선호하시는 분</span></li>
+          <li><span class="stamp">X</span><span>목표와 클리어 조건이 분명한 플레이를 기대하시는 분</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="play" class="band-paper">
+  <div class="wrap">
+    <p class="eyebrow reveal">Your Pass</p>
+    <h2 class="sec-title reveal">플레이 예시</h2>
+    <p class="sec-note reveal">어떤 참가증을 들고 들어가느냐에 따라 씬은 완전히 달라집니다.<br>당신의 유저노트에 프로필 요소들을 마음대로 꾸민 뒤 행동을 개시하십시오.</p>
+    <div class="grid-2" id="personaGrid"></div>
+  </div>
+</section>
+
+<section id="chars">
+  <div class="wrap">
+    <p class="eyebrow reveal">Characters</p>
+    <h2 class="sec-title reveal">등장인물</h2>
+    <p class="sec-note reveal">썸네일을 누르면 해당 인물로 이동합니다.</p>
+
+    <div class="quicknav reveal" id="quicknav"></div>
+
+    <div class="controls reveal">
+      <input type="text" id="q" placeholder="이름으로 검색" autocomplete="off" aria-label="캐릭터 이름 검색">
+      <select id="cat" aria-label="성별 필터">
+        <option value="all">전체</option>
+        <option value="女">여성</option>
+        <option value="男">남성</option>
+      </select>
+    </div>
+
+    <div class="ch-grid" id="chGrid"></div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="foot-inner">
+    <span>COMIC FESTA 2026 / PARTICIPANT PASS</span>
+    <span>본 참가증은 양도할 수 없습니다</span>
+  </div>
+</footer>
+
+</div>
+
+<div class="fab-rail">
+  <button id="backToSearch" type="button" aria-label="검색창으로 돌아가기">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+    </svg>
+    SEARCH
+  </button>
+</div>
+
+<div class="modal" id="charModal" role="dialog" aria-modal="true" aria-labelledby="mName">
+  <div class="modal-card" id="mCard">
+    <div class="modal-rule"></div>
+    <img class="modal-img" id="mImg" alt="">
+    <div class="modal-loading" id="mLoading" aria-hidden="true"></div>
+    <div class="modal-empty"><b id="mEmptyName"></b><span>NO IMAGE</span></div>
+    <div class="modal-top">
+      <span class="m-chip" id="mGrade"></span>
+      <button class="m-close" id="mClose" type="button" aria-label="닫기">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal-info">
+      <div class="m-no" id="mNo"></div>
+      <h3 class="m-name" id="mName"></h3>
+      <div class="m-spec" id="mSpec"></div>
+      <p class="m-fine" id="mFine"></p>
+    </div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  var BUCKET = 'https://pub-b36fcfe491f34926ad3e40ed066c7d89.r2.dev/';
+  var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ── 캐릭터시트(resources/260826-main-prompt.txt) 기준 31명 ──
+     [코드, 슬러그, 이름, 성별, 나이, 직군, 팔로워, 키, 외모]
+     시트가 갱신되면 이 배열만 고치면 된다. */
+  var CHARACTERS = [
+    ['16A' ,'ryuserin'     ,'류세린'     ,'女',24,'코스어'         ,'1천'   ,'168cm' ,'흑발단발'],
+    ['16B' ,'ryusea'       ,'류세아'     ,'女',22,'코스어'         ,'5천'   ,'158cm' ,'흑발장발'],
+    ['16C' ,'mutsuki'      ,'무츠키'     ,'女',20,'코스어'         ,'3천'   ,'154cm' ,'주황장발'],
+    ['16D' ,'hayoung'      ,'하영'      ,'女',28,'코스어'      ,'1천'   ,'158cm' ,'적발단발'],
+    ['16E' ,'fuyuki'       ,'후유키'     ,'女',20,'코스어'         ,'5천'   ,'148cm' ,'은발단발'],
+    ['16F' ,'suah'         ,'수아'      ,'女',20,'코스어'         ,'2천'   ,'158cm' ,'금발장발'],
+    ['16G' ,'yuyu'         ,'유유'      ,'女',21,'코스어'         ,'2천'   ,'154cm' ,'핑크장발'],
+    ['16H' ,'jay'          ,'제이'      ,'女',20,'코스어'         ,'2천'   ,'148cm' ,'은발장발'],
+    ['16K' ,'gaeuring'     ,'가으링'     ,'女',25,'코스어'         ,'1천'   ,'180cm' ,'적발장발'],
+    ['16L' ,'seingi'       ,'세잉이'     ,'女',20,'코스어'         ,'3천'   ,'158cm' ,'금발장발'],
+    ['16M' ,'harin'        ,'하린'      ,'女',21,'코스어'         ,'2천'   ,'152cm' ,'은발단발'],
+    ['16N' ,'cherry'       ,'체리'      ,'女',21,'코스어'         ,'2천'   ,'160cm' ,'은발장발'],
+    ['16O' ,'jumi'         ,'쥬미'      ,'女',22,'코스어'         ,'1천'   ,'154cm' ,'은발장발'],
+    ['16P' ,'haerini'      ,'해리니'     ,'女',22,'코스어'         ,'1천'   ,'166cm' ,'녹발장발'],
+    ['16Q' ,'sena'         ,'세나'      ,'女',23,'프로 코스어'      ,'50만'  ,'168cm' ,'금발단발'],
+    ['16R' ,'riel'         ,'리엘'      ,'女',23,'프로 코스어'      ,'50만'  ,'162cm' ,'핑발장발'],
+    ['16S' ,'chobom'       ,'초봄'      ,'女',20,'코스어'      ,'5천'   ,'154cm' ,'흑발장발'],
+    ['17H' ,'chaeyeon'     ,'채연'      ,'女',25,'팀 코스어'      ,'10만'  ,'174cm' ,'은발단발'],
+    ['17J' ,'molly'        ,'몰리'      ,'女',24,'팀 코스어'      ,'20만'  ,'168cm' ,'흑발단발'],
+    ['17K' ,'shinhye'      ,'신혜'      ,'女',25,'팀 코스어'      ,'10만'  ,'164cm' ,'핑크단발'],
+    ['17L' ,'meryl'        ,'메릴'      ,'女',24,'팀 코스어'      ,'20만'  ,'176cm' ,'적발단발'],
+    ['18A' ,'shimatsuki'   ,'시마츠키'    ,'男',20,'여장 코스어'      ,'1만'   ,'164cm' ,'금발장발'],
+    ['18B' ,'astra'        ,'아스트라'    ,'男',22,'여장 코스어'      ,'2천'   ,'172cm' ,'핑발장발'],
+    ['18C' ,'pelsia'       ,'펠시아'     ,'男',24,'여장 코스어'      ,'1천'   ,'170cm' ,'갈발단발'],
+    ['19A' ,'kimjunbin'    ,'김준빈'     ,'男',25,'사진사'         ,'1백'   ,'165cm' ,'흑발'],
+    ['19B' ,'parkminsu'    ,'박민수'     ,'男',25,'사진사'         ,'1백'   ,'171cm' ,'흑발'],
+    ['19C' ,'choijinseok'  ,'최진석'     ,'男',26,'인터넷방송인'      ,'10만'  ,'175cm' ,'갈색'],
+    ['19D' ,'choihyunseok' ,'최현석'     ,'男',28,'사진사'         ,'5천'   ,'179cm' ,'흑발'],
+    ['19E' ,'kangtaeseong' ,'강태성'     ,'男',24,'사진사'         ,'1만'   ,'185cm' ,'흑발'],
+    ['19F' ,'kwonshihyun'  ,'권시현'     ,'男',24,'사진사'         ,'1천'   ,'183cm' ,'금발'],
+    ['19G' ,'junghaeil'    ,'정해일'     ,'男',42,'사진사'         ,'1천'   ,'191cm' ,'흑발']
+  ];
+
+  /* ── 추천 플레이 (resources/role-play-example) ── */
+  var PERSONAS = [
+    { no:'01', title:'남성 사진사 롤플레이',
+      spec:['남성','26세','180cm','평범남','사진사'], followers:'1천',
+      body:'코스어존으로 가서 마음에 드는 이성 A에게 촬영을 빌미로 맞팔을 한다. 입담으로 뒷풀이에 초대받고, 다른 인물들을 이용해서 A에게만 호감을 쌓는다. 이후 시간을 두고 트위터로 연락을 이어가다 결국 갠촬 약속을 잡고 스튜디오로 간다. 촬영을 핑계로 진도를 쭉 빼고, 비밀연애를 시작한다.',
+      fine:'ROUTE 01 / PHOTOGRAPHER · MUTUAL FOLLOW → AFTERPARTY → PRIVATE SHOOT' },
+    { no:'02', title:'여성 코스어 롤플레이',
+      spec:['여성','20세','150cm','반반함','코스어'], followers:'1만',
+      body:'탈의실에서 코스튬으로 갈아입고 코스어존에 등판한다. 이미 알려진 상태라 코스어와 사진사들이 먼저 말을 건다. 사람이 몰린 걸 보고 재미 삼아 놀러온 프로코스어 B를 만나고, 급 있는 술자리에 초대받는데 성공한다. B의 호감이 쌓여가던 어느 날 그의 동료가 펑크를 내 그 자리를 대신 설 기회를 얻는다. 성공적으로 능력을 입증하고 B와 새로운 코스팀을 결성해 프로로 데뷔한다.',
+      fine:'ROUTE 02 / COSPLAYER · DEBUT → DRINKS → TEAM FORMED' },
+    { no:'03', title:'먼치킨 롤플레이',
+      spec:['남성','26세','190cm','초알파메일','사진사'], followers:'10만',
+      body:'코스어 C에게 다짜고짜 디엠을 보낸다. C는 당신을 바로 알아보고 선뜻 호의를 보인다. 촬영 약속은 쉽게 잡히고 스튜디오에서 관계는 거침없이 진전되지만, 금방 질린다. 대신 C가 알던 친구 D가 눈에 들어온다. C를 시켜 D를 부르게 한 뒤 둘 사이를 갈라놓고, C의 약점을 쥔 채 밀어낸다. 이제 당신은 D와 새로운 관계를 즐긴다.',
+      fine:'ROUTE 03 / CELEB SHOOTER · DM → STUDIO → DIVIDE' },
+    { no:'04', title:'로우파워 롤플레이',
+      spec:['남성','24세','160cm','냄새남','일반팬'], followers:'0',
+      body:'호감이 있는 이성 E에게 사진을 요청하지만 볼품없는 외형 탓에 촬영을 거부당한다. 앙심을 품고 디시에 E의 남친 의혹이 있다며 주작글을 올린다. 해명글이 올라오지만 가짜 증거로 이를 반박한다. 곧 E의 평판은 완전히 몰락한다. 그제서야 접근해, 이 사건의 주동자가 본인이며 자신이 이것을 해결해줄 수 있다고 말한다. E는 당신을 경멸하면서도 지시에 따르게 된다.',
+      fine:'ROUTE 04 / FAN · CALLOUT → FABRICATION → CONTROL' }
+  ];
+
+  /* ── 등급 ── */
+  var UNIT = { '백':100, '천':1000, '만':10000 };
+  function followerCount(label){
+    var m = String(label).match(/^(\d+)\s*(백|천|만)?$/);
+    if (!m) return 0;
+    return parseInt(m[1],10) * (UNIT[m[2]] || 1);
+  }
+  /* 1백→100, 1천→1,000, 10만→100,000 */
+  function fmtFollowers(label){
+    return String(followerCount(label)).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  /* 메인 프롬프트 규칙: <1천 하꼬 / 1천~10만 네임드 / 10만+ 셀럽·프로 */
+  function tierOf(label){
+    var n = followerCount(label);
+    if (n >= 100000) return { key:'celeb', en:'CELEB', color:'var(--celeb)' };
+    if (n >= 1000)   return { key:'named', en:'NAMED', color:'var(--named)' };
+    return             { key:'hako',  en:'HAKO',  color:'var(--hako)' };
+  }
+
+  /* ── 직군별 인쇄 규정 — 세계관 설명을 UI에 녹인 부분 ── */
+  var FINE_PRINT = {
+    '프로 코스어' : 'AGENCY BOOKED · NO CONTACT BEYOND SHOOTS',
+    '팀코 코스어' : 'TEAM ACTIVITY ONLY · NO SOLO BOOKING',
+    '여장 코스어' : 'CROSSPLAY COSPLAYER · NO SLURS',
+    '사진사'      : 'UNAUTHORIZED PRIVATE SHOOTS ON RECORD',
+    '인터넷방송인': 'LIVE BROADCAST · LIKENESS RIGHTS APPLY'
+  };
+  function finePrint(role){ return FINE_PRINT[role] || 'PHOTO REFUSAL IS GROUNDS FOR A CALLOUT'; }
+
+  function mainSrc(code){ return BUCKET + 'wp/' + code + '_391.webp'; }   /* 1248×1824 세로 */
+  function thumbSrc(code){ return BUCKET + 'wp/' + code + '_392.webp'; }  /* 200×200 정사각 — 퀵내비 전용 */
+  function modalSrc(code){ return BUCKET + 'wp/' + code + '_111.webp'; }   /* 640×1536 세로 */
+
+  var el = function(tag, cls){ var n = document.createElement(tag); if (cls) n.className = cls; return n; };
+
+  /* ═══════════ 추천 플레이 렌더 ═══════════ */
+  (function(){
+    var host = document.getElementById('personaGrid');
+    var frag = document.createDocumentFragment();
+
+    PERSONAS.forEach(function(p){
+      var t = tierOf(p.followers);
+      var card = el('article','persona reveal');
+      card.style.setProperty('--tier', t.color);
+      card.style.setProperty('--tier-ink', t.color === 'var(--celeb)' ? '#8A6200'
+                                          : t.color === 'var(--hako)' ? '#0E7A70' : '#B01062');
+
+      var hole = el('div','pass-hole'); hole.appendChild(el('i'));
+      card.appendChild(hole);
+      card.appendChild(el('div','pass-rule'));
+
+      var no = el('div','p-no'); no.textContent = 'ROUTE ' + p.no; card.appendChild(no);
+      var ti = el('h3','p-title'); ti.textContent = p.title; card.appendChild(ti);
+
+      var spec = el('div','p-spec');
+      p.spec.forEach(function(s){ var x = el('span'); x.textContent = s; spec.appendChild(x); });
+      var fl = el('span'); fl.textContent = '팔로워 ' + p.followers; spec.appendChild(fl);
+      //var gr = el('span','grade'); gr.textContent = t.en; spec.appendChild(gr);
+      card.appendChild(spec);
+
+      var body = el('p','p-body'); body.textContent = p.body; card.appendChild(body);
+      var foot = el('p','p-foot'); foot.textContent = p.fine; card.appendChild(foot);
+
+      frag.appendChild(card);
+    });
+    host.appendChild(frag);
+  })();
+
+  /* ═══════════ 캐릭터 렌더 ═══════════ */
+  var grid = document.getElementById('chGrid');
+  var quicknav = document.getElementById('quicknav');
+  var cards = [];
+
+  (function(){
+    var gFrag = document.createDocumentFragment();
+    var nFrag = document.createDocumentFragment();
+
+    CHARACTERS.forEach(function(c, ci){
+      var code = c[0], slug = c[1], name = c[2],
+          sex = c[3], age = c[4], role = c[5], followers = c[6],
+          height = c[7], look = c[8];
+      var t = tierOf(followers);
+      var cardId = 'char-' + slug;
+
+      /* ── 참가증 ── */
+      var card = el('article','pass ch-card');
+      card.id = cardId;
+      card.dataset.name = name;
+      card.dataset.category = sex;
+      card.dataset.code = code;
+      card.dataset.idx = String(ci);
+      card.setAttribute('role','button');
+      card.setAttribute('tabindex','0');
+      card.setAttribute('aria-label', name + ' 상세 보기');
+      card.style.setProperty('--tier', t.color);
+      card.style.setProperty('--tier-ink', t.color === 'var(--celeb)' ? '#8A6200'
+                                          : t.color === 'var(--hako)' ? '#0E7A70' : '#B01062');
+
+      var col = el('div','pass-col');
+
+      var hole = el('div','pass-hole'); hole.appendChild(el('i'));
+      col.appendChild(hole);
+      col.appendChild(el('div','pass-rule'));
+
+      var media = el('div','pass-media');
+      var img = el('img','pass-img');
+      img.src = mainSrc(code);
+      img.width = 700; img.height = 1050;
+      img.alt = name;
+      img.loading = 'lazy'; img.decoding = 'async';
+      img.addEventListener('error', function(){ media.classList.add('is-empty'); });
+
+      var fb = el('div','pass-fallback');
+      var fbName = el('b'); fbName.textContent = name;
+      var fbNote = el('span'); fbNote.textContent = 'NO IMAGE';
+      fb.appendChild(fbName); fb.appendChild(fbNote);
+
+      media.appendChild(img); media.appendChild(fb);
+      col.appendChild(media);
+
+      var body = el('div','pass-body');
+      var nm = el('div','pass-name');
+      nm.textContent = name;
+      var ag = el('em'); ag.textContent = age + '세'; nm.appendChild(ag);
+      var rl = el('p','pass-role'); rl.textContent = sex + ' · ' + role;
+      body.appendChild(nm); body.appendChild(rl);
+      col.appendChild(body);
+
+      col.appendChild(el('div','pass-perf'));
+
+      var foot = el('div','pass-foot');
+      var fNo = el('span','pass-code'); fNo.textContent = code;
+      var fGr = el('span','pass-followers'); fGr.textContent = fmtFollowers(followers);
+      foot.appendChild(fNo); foot.appendChild(fGr);
+      col.appendChild(foot);
+
+      var fine = el('p','pass-fine'); fine.textContent = finePrint(role);
+      col.appendChild(fine);
+
+      card.appendChild(col);
+      gFrag.appendChild(card);
+
+      /* ── 퀵내비 ── */
+      var qn = el('button','qn');
+      qn.type = 'button';
+      qn.title = name;
+      qn.setAttribute('aria-label', name + '(으)로 이동');
+      qn.dataset.targetId = cardId;
+      qn.style.setProperty('--tier', t.color);
+
+      var qsp = el('span'); qsp.textContent = name;
+      var qim = el('img');
+      qim.src = thumbSrc(code); qim.alt = '';
+      qim.width = 200; qim.height = 200;
+      qim.loading = 'lazy'; qim.decoding = 'async';
+      qim.addEventListener('error', function(){ qim.remove(); });
+
+      qn.appendChild(qsp); qn.appendChild(qim);
+      nFrag.appendChild(qn);
+    });
+
+    grid.appendChild(gFrag);
+    quicknav.appendChild(nFrag);
+    cards = Array.prototype.slice.call(grid.querySelectorAll('.ch-card'));
+  })();
+
+
+  /* ═══════════ 모달 ═══════════ */
+  var modal      = document.getElementById('charModal');
+  var mCard      = document.getElementById('mCard');
+  var mImg       = document.getElementById('mImg');
+  var mGrade     = document.getElementById('mGrade');
+  var mNo        = document.getElementById('mNo');
+  var mName      = document.getElementById('mName');
+  var mSpec      = document.getElementById('mSpec');
+  var mFine      = document.getElementById('mFine');
+  var mEmptyName = document.getElementById('mEmptyName');
+  var mClose     = document.getElementById('mClose');
+  var lastTrigger = null;
+
+  function specItem(label, value){
+    var d = el('div');
+    var s1 = el('span'); s1.textContent = label;
+    var b1 = el('b');    b1.textContent = value;
+    d.appendChild(s1); d.appendChild(b1);
+    return d;
+  }
+
+  /* 이미지가 완전히 준비되기 전에는 <img>에 넣지 않는다.
+     그래야 이전에 열었던 캐릭터의 프레임이 잠깐 비치는 일이 없다. */
+  var imgToken = 0;
+  function setModalImage(code, name){
+    var token = ++imgToken;
+    var url = modalSrc(code);
+
+    mCard.classList.remove('is-empty');
+    mCard.classList.add('is-loading');
+    mImg.alt = name;
+    mImg.removeAttribute('src');   /* 직전 이미지 즉시 폐기 */
+
+    var pre = new Image();
+    pre.decoding = 'async';
+    pre.onload = function(){
+      if (token !== imgToken) return;   /* 그 사이 다른 카드를 열었으면 버림 */
+      mImg.src = url;
+      mCard.classList.remove('is-loading');
+    };
+    pre.onerror = function(){
+      if (token !== imgToken) return;
+      mCard.classList.remove('is-loading');
+      mCard.classList.add('is-empty');
+    };
+    pre.src = url;
+  }
+
+  function openModal(idx, trigger){
+    var c = CHARACTERS[idx];
+    if (!c) return;
+    var code = c[0], name = c[2], sex = c[3], age = c[4],
+        role = c[5], followers = c[6], height = c[7], look = c[8];
+    var t = tierOf(followers);
+
+    mCard.style.setProperty('--tier', t.color);
+    mEmptyName.textContent = name;
+    setModalImage(code, name);
+
+    mGrade.textContent = t.en;
+    mNo.textContent = 'NO. ' + code;
+    mName.textContent = name;
+    var ageEm = el('em'); ageEm.textContent = age + '세';
+    mName.appendChild(ageEm);
+
+    mSpec.replaceChildren(
+      specItem('SEX',       sex === '女' ? '여성' : '남성'),
+      specItem('AGE',       age + '세'),
+      specItem('HEIGHT',    height),
+      specItem('LOOK',      look),
+      specItem('ROLE',      role),
+      specItem('FOLLOWERS', fmtFollowers(followers))
+    );
+    mFine.textContent = finePrint(role);
+
+    lastTrigger = trigger || null;
+    modal.classList.add('on');
+    document.body.style.overflow = 'hidden';
+    if (lenis) lenis.stop();
+    mClose.focus();
+  }
+
+  function closeModal(){
+    if (!modal.classList.contains('on')) return;
+    modal.classList.remove('on');
+    document.body.style.overflow = '';
+    if (lenis) lenis.start();
+    if (lastTrigger && document.contains(lastTrigger)) lastTrigger.focus();
+    lastTrigger = null;
+  }
+
+  /* src를 비울 때 일부 브라우저가 error를 쏘므로, 실제 주소가 있을 때만 처리 */
+  mImg.addEventListener('error', function(){
+    if (!mImg.getAttribute('src')) return;
+    mCard.classList.add('is-empty');
+  });
+  mClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeModal(); });
+
+  grid.addEventListener('click', function(e){
+    var card = e.target.closest('.ch-card');
+    if (card) openModal(+card.dataset.idx, card);
+  });
+  grid.addEventListener('keydown', function(e){
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    var card = e.target.closest('.ch-card');
+    if (!card) return;
+    e.preventDefault();
+    openModal(+card.dataset.idx, card);
+  });
+
+  /* ═══════════ 검색 · 필터 ═══════════ */
+  var q = document.getElementById('q');
+  var cat = document.getElementById('cat');
+
+  var emptyMsg = el('p','empty-msg');
+  emptyMsg.textContent = '조건에 맞는 인물이 없습니다.';
+  emptyMsg.hidden = true;
+  grid.appendChild(emptyMsg);
+
+  function normalizeText(text){ return text ? text.replace(/\s+/g,'').toLowerCase() : ''; }
+
+  function applyFilters(){
+    var query = normalizeText(q.value);
+    var sel = cat.value;
+    var visible = 0;
+
+    cards.forEach(function(card){
+      var nameOk = !query || normalizeText(card.dataset.name).indexOf(query) !== -1;
+      var catOk = sel === 'all' || card.dataset.category === sel;
+      var show = nameOk && catOk;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+
+    emptyMsg.hidden = visible !== 0;
+  }
+
+  q.addEventListener('input', applyFilters);
+  cat.addEventListener('change', applyFilters);
+
+  /* ═══════════ 스크롤 (Lenis) ═══════════ */
+  var lenis = null;
+  if (!REDUCED && window.Lenis) {
+    lenis = new window.Lenis({ duration:1.05, smoothWheel:true });
+    (function raf(time){ lenis.raf(time); requestAnimationFrame(raf); })();
+  }
+
+  var NAVH = parseInt(getComputedStyle(document.documentElement)
+    .getPropertyValue('--navh'), 10) || 58;
+
+  function scrollToEl(target, offset, done){
+    var fired = false;
+    function fire(){ if (fired) return; fired = true; if (done) done(); }
+    if (lenis) {
+      lenis.scrollTo(target, { offset: offset || 0, onComplete: fire });
+      /* onComplete 를 못 받는 경우가 있어 타이머로 한 번 더 보장한다 */
+      if (done) setTimeout(fire, 1200);
+      return;
+    }
+    var top = target.getBoundingClientRect().top + window.pageYOffset + (offset || 0);
+    window.scrollTo({ top: top, behavior: REDUCED ? 'auto' : 'smooth' });
+    if (done) setTimeout(fire, REDUCED ? 0 : 560);
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var target = document.querySelector(a.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      scrollToEl(target, -(NAVH + 14));
+    });
+  });
+
+  /* 썸네일: 해당 카드로 이동한 뒤 모달까지 열어준다 */
+  quicknav.addEventListener('click', function(e){
+    var btn = e.target.closest('.qn');
+    if (!btn) return;
+    q.value = ''; cat.value = 'all';
+    applyFilters();
+    var target = document.getElementById(btn.dataset.targetId);
+    if (!target) return;
+    scrollToEl(target, -(NAVH + 14), function(){
+      openModal(+target.dataset.idx, target);
+    });
+  });
+
+  /* ═══════════ 검색창 복귀 버튼 ═══════════
+     등장인물 목록이 길어서, 검색창이 화면 위로 벗어났을 때만 뜬다 */
+  var backBtn  = document.getElementById('backToSearch');
+  var controls = document.querySelector('#chars .controls');
+  var ticking  = false;
+
+  function refreshBack(){
+    var r = controls.getBoundingClientRect();
+    backBtn.classList.toggle('on', r.bottom < 0);
+    ticking = false;
+  }
+  function onScroll(){
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(refreshBack);
+  }
+  window.addEventListener('scroll', onScroll, { passive:true });
+  if (lenis) lenis.on('scroll', onScroll);
+
+  backBtn.addEventListener('click', function(){ scrollToEl(controls, -(NAVH + 14)); });
+  refreshBack();
+
+  /* ═══════════ 스크롤 리비셋 — 1회 발화, 스태거 없음 ═══════════ */
+  if (!REDUCED && 'IntersectionObserver' in window) {
+    var revIO = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        en.target.classList.add('seen');
+        revIO.unobserve(en.target);
+      });
+    }, { threshold:.12 });
+    document.querySelectorAll('.reveal').forEach(function(n){ revIO.observe(n); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(n){ n.classList.add('seen'); });
+  }
+})();
+</script>
+</body>
+</html>
